@@ -1,0 +1,47 @@
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  font-family: var(--mono);
+}
+
+.notes-item {
+  display: flex;
+  flex-direction: column;
+  margin: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+
+  color: #fff;
+  text-decoration: none;
+
+  transition: box-shadow 0.1s ease-in;
+}
+
+.notes-item:hover {
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.notes-item img {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
+}
+
+.notes-item span {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notes-item img {
+    width: 96px;
+    height: 96px;
+  }
+
+  .notes-item span {
+    font-size: 0.8rem;
+  }
+}

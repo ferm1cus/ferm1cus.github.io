@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Space Mono";
+  src: url("/assets/fonts/SpaceMono-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/assets/fonts/SpaceMono-BoldItalic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+	font-family: "Geist";
+	src: url("/assets/fonts/Geist.ttf");
+	font-style: normal;
+	font-display: swap;
+	font-weight: 200 900;
+}
+
+@font-face {
+	font-family: "Geist";
+	src: url("/assets/fonts/Geist-Italic.ttf");
+	font-style: italic;
+	font-display: swap;
+	font-weight: 200 900;
+}

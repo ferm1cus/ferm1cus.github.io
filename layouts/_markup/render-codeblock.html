@@ -1,0 +1,37 @@
+{{- $lang := .Type | default "text" -}}
+{{- $title := .Attributes.title -}}
+
+<div class="code-block">
+  {{- with $title -}}
+    <div class="code-header">
+      <span class="code-filename">{{ . }}</span>
+    </div>
+  {{- end -}}
+  <div class="code-content">
+    {{- highlight .Inner $lang .Options -}}
+  </div>
+</div>
+
+<style>
+.code-block {
+  margin: 1.5rem 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #30363d;
+}
+
+.code-header {
+  background-color: #161b22;
+  color: #c9d1d9;
+  padding: 0.4rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.90rem;
+  border-bottom: 1px solid #30363d;
+}
+
+.code-content pre {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+</style>

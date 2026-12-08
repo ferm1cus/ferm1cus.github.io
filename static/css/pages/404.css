@@ -1,0 +1,30 @@
+.page-404 {
+  height: 100%;
+  font-family: var(--sans);
+}
+
+.page-404 h1 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+
+.page-404 h1 img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.page-404 p {
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .page-404 h1 {
+    margin-bottom: 1rem;
+  }
+}

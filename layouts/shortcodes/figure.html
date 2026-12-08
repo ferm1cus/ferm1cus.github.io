@@ -1,0 +1,16 @@
+{{ $src := .Get "src" }}
+{{ $image := .Page.Resources.GetMatch $src }}
+
+{{ if not $image }}
+  {{ $image = .Page.Parent.Resources.GetMatch $src }}
+{{ end }}
+
+<figure>
+  {{ with $image }}
+    <img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}">
+  {{ end }}
+
+  {{ with .Get "caption" }}
+    <figcaption>{{ . | markdownify}}</figcaption>
+  {{ end }}
+</figure>

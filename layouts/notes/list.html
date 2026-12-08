@@ -1,0 +1,32 @@
+{{ define "main" }}
+<!--<h2 class="page-title">{{ .Title }}</h2>-->
+
+{{ partial "breadcrumbs.html" . }}
+
+<div class="notes-grid">
+
+  {{ $sections := sort .Sections "Title" "asc" }}
+  {{ $notes := .RegularPages.ByTitle }}
+  
+  <!-- subfolders -->
+  {{ range $sections }}
+  <a href="{{ .RelPermalink }}" class="notes-item">
+    {{ if eq .Title "Test" }}
+      <img src="/assets/icons/test.png" alt="">
+    {{ else }}
+      <img src="/assets/icons/folder.png" alt="">
+    {{ end }}
+    <span>{{ .LinkTitle }}</span>
+  </a>
+  {{ end }}
+
+  <!-- files -->
+  {{ range $notes }}
+    <a href="{{ .RelPermalink }}" class="notes-item">
+      <img src="/assets/icons/file.png" alt="">
+      <span>{{ .Title }}</span>
+    </a>
+  {{ end }}
+  
+</div>
+{{ end }}

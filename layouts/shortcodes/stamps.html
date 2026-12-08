@@ -1,0 +1,10 @@
+<section class="stamps">
+  <!-- others -->
+  <div class="stamp-gallery">
+    {{ range hugo.Data.stamps.stamp }}
+    <a href="{{ .link }}" target="_blank" rel="noreferrer">
+      <img src="{{ .src }}" alt="{{ .title }}" width="88" height="31" />
+    </a>
+    {{ end }}
+  </div>
+</section>

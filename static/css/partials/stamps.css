@@ -1,0 +1,32 @@
+.stamps img {
+  image-rendering: pixelated;
+  border-radius: 0 !important;
+  margin: 0;
+}
+
+.stamp-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.stamp-gallery a {
+  transition: transform 0.15s;
+}
+
+.stamp-gallery a:nth-child(odd):hover {
+  transform: rotate(-3deg) scale(1.75);
+}
+
+.stamp-gallery a:nth-child(even):hover {
+  transform: rotate(3deg) scale(1.75);
+}
+
+@media (max-width: 768px) {
+  .stamp-gallery {
+    justify-content: space-around;
+    padding-inline: 0;
+  }
+}

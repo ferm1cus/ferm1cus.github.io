@@ -1,0 +1,49 @@
+.bc {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  overflow: hidden;
+
+  font-family: var(--mono);
+  font-size: 0.9rem;
+
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* scroll container */
+.bc-sc {
+  overflow-x: scroll;
+  white-space: nowrap;
+
+  scrollbar-width: none; /*firefox*/
+}
+
+.bc-sc::-webkit-scrollbar {
+  display: none;
+}
+
+.bc span {
+  color: #888;
+  margin: 0 0 0.5rem;
+  flex-shrink: 0;
+}
+
+.bc a {
+  text-decoration: none;
+  flex-shrink: 0;
+  color: lightblue;
+}
+
+.bc a:hover {
+  text-decoration: underline;
+}
+
+.bc .curr {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  color: #fff;
+}

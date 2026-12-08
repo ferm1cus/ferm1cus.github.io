@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article class="prose">
+
+  {{ with .Resources.GetMatch .Params.image }}
+  <img src="{{ .RelPermalink }}" alt="">
+  {{ end }}
+  <!-- rendered front-matter -->
+  <div class="meta">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ with .Description }}
+      <p>{{ . }}</p>
+    {{ end }}
+    <span class="post-date">{{ .Date.Format "2 Jan 2006" }}</span>
+    <span class="post-read"> • {{ .ReadingTime }} min read</span>
+  </div>
+    
+  <!-- ToC -->
+  {{ $toc := .TableOfContents }}
+  {{ if findRE "<li>" $toc 1 }}
+    <details class="toc">
+      <summary>Table of Contents</summary>
+      {{ $toc }}
+    </details>
+  {{ end }}
+
+  <div class="prose">{{ .Content }}</div>
+</article>
+
+{{ partial "post-nav.html" . }}
+{{ end }}

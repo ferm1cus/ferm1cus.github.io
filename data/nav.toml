@@ -1,0 +1,19 @@
+[[items]]
+name = "Home"
+url = "/"
+icon = "/assets/icons/home.png"
+
+[[items]]
+name = "About"
+url = "/about"
+icon = "/assets/icons/about.png"
+
+[[items]]
+name = "Blog"
+url = "/posts"
+icon = "/assets/icons/blog.png"
+
+[[items]]
+name = "Notes"
+url = "notes"
+icon = "/assets/icons/notes.png"

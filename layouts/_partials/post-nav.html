@@ -1,0 +1,39 @@
+<div class="post-nav">
+  <!-- prev -->
+  {{ with .PrevInSection }}
+  <a href="{{ .RelPermalink }}" class="pn-l">
+    <img src="/assets/icons/chevron-left.png" alt="">
+    <div class="pn-t">
+      <strong>PREV</strong>
+      <span>{{ .Title }}</span>
+    </div>
+  </a>
+  {{ else }}
+  <a class="pn-l disabled" aria-disabled="true">
+    <img src="/assets/icons/chevron-left.png" alt="">
+    <div class="pn-t">
+      <strong>PREV</strong>
+      <span>Nothing older</span>
+    </div>
+  </a>
+  {{ end }}
+
+  <!-- next -->
+  {{ with .NextInSection }}
+  <a href="{{ .RelPermalink }}" class="pn-r">
+    <div class="pn-t">
+      <strong>NEXT</strong>
+      <span>{{ .Title }}</span>
+    </div>
+    <img src="/assets/icons/chevron-right.png" alt="">
+  </a>
+  {{ else }}
+  <a class="pn-r disabled" aria-disabled="true">
+    <div class="pn-t">
+      <strong>NEXT</strong>
+      <span>Nothing newer</span>
+    </div>
+    <img src="/assets/icons/chevron-right.png" alt="">
+  </a>
+  {{ end }}
+</div>

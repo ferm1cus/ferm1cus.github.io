@@ -1,0 +1,11 @@
+<header>
+  <nav>
+    {{ range hugo.Data.nav.items}}
+    <a href="{{ .url | relURL }}" class="item">
+      <img src="{{ .icon }}" alt="" />
+      <span>{{ .name }}</span>
+    </a>
+    {{ end }}
+  </nav>
+  <div class="time"></div>
+</header>

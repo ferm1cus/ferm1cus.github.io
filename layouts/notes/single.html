@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="prose">
+
+  {{ partial "breadcrumbs.html" . }}
+
+  <div class="meta">
+    <h1 class="post-title">{{ .Title }}</h1>
+  </div>
+
+  <!-- ToC -->
+  {{ $toc := .TableOfContents }}
+  {{ if findRE "<li>" $toc 1 }}
+    <details class="toc">
+      <summary>Table of Contents</summary>
+      {{ $toc }}
+    </details>
+  {{ end }}
+  
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

@@ -1,0 +1,34 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+
+{{/* site-wide */}}
+<link rel="stylesheet" href="/css/typography.css" />
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/partials/nav.css" />
+<link rel="stylesheet" href="/css/partials/breadcrumbs.css" />
+<link rel="stylesheet" href="/css/pages/posts.css" />
+<link rel="stylesheet" href="/css/pages/notes.css" />
+<link rel="stylesheet" href="/css/pages/404.css" />
+<link rel="stylesheet" href="/css/partials/baguetteBox.css" />
+
+{{/* single pages: prose first, the rest build on it */}}
+{{ if .IsPage }}
+<link rel="stylesheet" href="/css/prose.css" />
+<link rel="stylesheet" href="/css/partials/syntax.css" />
+<link rel="stylesheet" href="/css/partials/post-nav.css" />
+<link rel="stylesheet" href="/css/partials/stamps.css" />
+<link rel="stylesheet" href="/css/partials/columns.css" />
+<link rel="stylesheet" href="/css/partials/def.css" />
+{{ end }}
+
+{{/* only pages with `math: true` in front matter */}}
+{{ if .Param "math" }}
+<link rel="stylesheet" href="/katex/katex.min.css" />
+{{ partial "math.html" . }}
+{{ end }}
+
+<script src="/js/time.js" defer></script>
+<script src="/js/snow.js" defer></script>
+<script src="/js/baguetteBox.min.js" defer></script>
+<script src="/js/lightbox.js"></script>

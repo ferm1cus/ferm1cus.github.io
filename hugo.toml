@@ -1,0 +1,25 @@
+baseURL = 'https://fermicus.codeberg.page'
+locale = 'en-us'
+title = 'Fermicus'
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ['HTML']
+  section = ['HTML']
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark]
+      [markup.goldmark.renderer]
+        unsafe = true
+    
+  [markup.goldmark.extensions]
+    footnote = true
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [["$$", "$$"]]
+        inline = [["$", "$"]]
+[params]
+math = true

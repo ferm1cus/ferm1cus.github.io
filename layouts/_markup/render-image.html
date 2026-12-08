@@ -1,0 +1,19 @@
+{{- $src := .Destination -}}
+
+{{- if eq .Page.Section "notes" -}}
+  {{- $path := strings.TrimPrefix "./" .Destination -}}
+  {{- $path = strings.TrimPrefix "assets/" $path -}}
+
+  {{- with .Page.Parent.Resources.Get (printf "assets/%s" $path) -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- $src = "" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $src -}}
+  <a href="{{ . }}">
+    <img src="{{ . }}" alt="{{ $.PlainText }}"
+      {{- with $.Title }} title="{{ . }}"{{ end }}>
+  </a>
+{{- end -}}

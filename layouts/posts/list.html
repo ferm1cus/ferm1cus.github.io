@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h2 class="page-title">{{ .Title }}</h2>
+  {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ range $post := $posts }}
+    <a href="{{ $post.RelPermalink }}" class="posts-item">
+      {{ with $post.Resources.GetMatch $post.Params.image }}
+        <img src="{{ .RelPermalink }}" alt="" />
+      {{ end }}
+      <div>
+        <h2>{{ $post.Title }}</h2>
+        {{ with $post.Description }}<p>{{ . }}</p>{{ end }}
+        <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "02 Jan 2006" }}</time>
+      </div>
+    </a>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,13 @@
+<section class="list-col">
+  {{ with .Get "title" }}
+    <h3 class="list-col-title">{{ . }}</h3>
+  {{ end }}
+
+  <ul class="list-col-items">
+    {{ range split (strings.TrimSpace .Inner) "\n" }}
+      {{ with strings.TrimSpace . }}
+        <li>{{ . | markdownify }}</li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</section>

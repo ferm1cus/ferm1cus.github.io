@@ -1,0 +1,20 @@
+<nav class="bc" aria-label="breadcrumbs">
+  <div class="bc-sc">
+    <a href="/notes/">Notes</a>
+
+    {{ if ne .RelPermalink "/notes/" }}
+
+    <!-- show inbetweens -->
+    {{ range .Ancestors.Reverse }} 
+    {{ if or (.IsHome) (eq .RelPermalink "/notes/") }} 
+      {{ continue }} 
+    {{ end }}
+    <span aria-hidden="true">*</span>
+    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{ end }}
+
+    <span aria-hidden="true">*</span>
+    <a href="{{ .RelPermalink }}" class="curr">{{ .LinkTitle }}</a>
+    {{ end }}
+  </div>
+</nav>

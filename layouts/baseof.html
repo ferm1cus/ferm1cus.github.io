@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{ partial "meta.html" . }}
+    <title>{{ .Title }}</title>
+  </head>
+  <body>
+    {{ partial "nav.html" . }} 
+    {{ if not .IsHome }}
+    <main>
+      <div class="content">{{ block "main" . }}{{ end }}</div>
+    </main>
+    {{ end }}
+  </body>
+</html>

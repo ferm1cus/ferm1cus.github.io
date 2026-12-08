@@ -1,0 +1,12 @@
+<div class="def-block">
+  <img src="/assets/icons/book-a.svg" alt="">
+  {{ with .Get "word" }}
+    <span class="def-title">{{ . }}</span>
+  {{ end }}
+  {{ with .Get "def" }}
+    <p class="def">{{ . | markdownify }}</p>
+  {{ end }}
+  {{ with .Get "eg" }}
+    <span class="def-eg">E.g. {{ . | markdownify }}</span>
+  {{ end }}
+</div>
