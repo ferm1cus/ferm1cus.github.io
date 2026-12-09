@@ -25,7 +25,7 @@ I've used the ESP32 DevKit v1 microcontroller. For those who don't know, it come
 
 [PlatformIO](https://platformio.org/) on VSCode was used as the dev environment, but [Arduino IDE](https://www.arduino.cc/en/software/) also works since I'll be using the Arduino Framework, which if you're familiar with would look something like this:
 
-```cpp  {title="src/main.cpp"}
+```cpp {title="src/main.cpp"}
 #include <Arduino.h>
 
 void setup() {
@@ -44,11 +44,102 @@ Before we can write any sensor code we need to initialize I2C, this can be done 
 > [!warning]+ Check your devboard's datasheet!
 > GPIO 21 (SDA) and GPIO 22 (SCL) are the defaults on most ESP32 devboards, but be sure to verify your ESP32 variant and check it's datasheet! Variants like the ESP32-S3 uses GPIO 8 for SDA and GPIO 9 for SCL.
 
-We'll also be printing debug info into the **Serial Monitor**, which we can use `Serial` to interface with.
+We'll also be printing debug info into the **Serial Monitor**. Lucky for us, the arduino framework provides a communication interface called `Serial` to send and receive data **one bit at a time** between the ESP32 and your computer. To use `Serial` we first need to configure its, we can do this in `setup()` with:
+
+```cpp
+Serial.begin(115200);
+```
+
+`115200` is the **baud rate** which determines the speed of serial communication. Now we can initialize the BME280 sensor!
 
 ## Reading BME280 Sensor Data
 
-To use the BME280 sensor
+To use the BME280 sensor we first need to initialize it in `setup()`. To do this we first need to install the [Adafruit Unified Sensor Library](https://docs.arduino.cc/libraries/adafruit-unified-sensor/) and the [Adafruit BME280 Library](https://docs.arduino.cc/libraries/adafruit-bme280-library/).
+
+To do this on PlatformIO, open the **Platformio Quick Access panel** and click on **Open** under the **PIO Home** collapsible. This will open PlatformIO's home interface. Next we navigate to **Libraries** and search `adafruit unified sensor`, which should show both the libraries we need.
+
+![](./assets/pio-ss1.png)
+
+You can install a library by clicking on it, then the **Install** button, and selecting the project you wish to install it for:
+
+![](./assets/pio-ss2.png)
+
+Once we've installed the libraries we need to include them into or code:
+
+```cpp
+#include <Wire.h>
+#include <Adafruit_Sensor.h>
+#include <Adafruit_BME280.h>
+```
+
+Now we can initialize our sensor. To do this we need to create a `Adafruit_BME280` object and call the `begin()` method and passing the I$^2$C address into it:
+
+```cpp {title="src/main.cpp"}
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(115200); // configure Serial
+  Wire.begin(21, 22); // initialize I2C
+  if (!bme.begin(0x76)) {
+    Serial.println("Could not find valid BME280 sensor, check wiring!");
+    while (1);
+  }
+  Serial.println("BME280 initialized.");
+}
+```
+
+Here, `0x76` is the sensor's address our ESP32 communicates over I$^2$C with. Now that we've initialized our sensor, we can read data from it, the BME280 can read:
+
+1. Temperature ($\degree\text{C}$) with `readTemperature()`
+2. Humidity (%) with `readHumidity()`
+3. Pressure (Pa) with `readPressure()`
+
+We put this in `loop()` because we'll be continuously reading these metrics during the weather station's lifetime. We will also need to read data from the sensor in specific intervals, for this project I've chosen 30 seconds. There are two ways to approach this, the first is to put a `delay(30000);` at the end of the reading program, and the other is to use `millis()`. Because `delay()` is a blocking call, I've taken the `millis()` approach:
+
+> [!note] Blocking and Non-Blocking
+> `delay()` performs a blocking operation, this temporarily blocks a thread (a.k.a puts it to sleep) till it receives an I/O event. This interferes with other concurrent tasks, like if we want to send telemetry over the internet of our station's health independent of other processes. `millis()` solves this because it's non-blocking. A non-blocking operation keeps other threads running even if the thread awaits an I/O operation.
+
+```cpp {title="src/main.cpp"}
+unsigned long prev_time = 0;
+const unsigned long interval = 30000UL;
+void loop() {
+  // put your main code here, to run repeatedly:
+  unsigned long cur_time = millis();
+
+  if (cur_time - prev_time >= INTERVAL) {
+    prev_time = cur_time; // make current read the "last" read
+    
+    Serial.print("Temperature: ");
+    Serial.print(bme.readTemperature());
+    Serial.println(" °C");
+  
+    Serial.print("Humidity: ");
+    Serial.print(bme.readHumidity());
+    Serial.println(" %");
+  
+    Serial.print("Pressure: ");
+    Serial.print(bme.readPressure());
+    Serial.println(" %");
+  
+    Serial.println("================================")
+  }
+}
+```
+
+Since we want the first reading as soon as the BME280 initializes, we can put `prev_time = millis() - interval` in `setup()`. Our `setup()` now becomes:
+
+```cpp {title="src/main.cpp", hl_lines=10}
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(115200); // configure Serial
+  Wire.begin(21, 22); // initialize I2C
+  if (!bme.begin(0x76)) {
+    Serial.println("Could not find valid BME280 sensor, check wiring!");
+    while (1);
+  }
+  Serial.println("BME280 initialized.");
+  prev_time = millis() - interval;
+}
+```
 
 ## Displaying BME280 readings on OLED display
 
